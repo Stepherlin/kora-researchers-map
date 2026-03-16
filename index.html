@@ -3,154 +3,553 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KORA — Mapping of Researchers for Kids AI Safety</title>
+<title>KORA — Researchers Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--surface:#f8f9fa;--card:#f1f3f5;--border:#dee2e6;--text:#212529;--muted:#6c757d;--accent:#6c5ce7;--accent2:#0d9488;--red:#dc2626;--orange:#ea580c;--yellow:#ca8a04;--green:#16a34a;--blue:#2563eb;--contact:#0d9488;--external:#6366f1;--key:#dc2626}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
-.container{max-width:1400px;margin:0 auto;padding:24px}
-h1{font-size:1.6rem;font-weight:700;margin-bottom:4px}
-.subtitle{color:var(--muted);font-size:.85rem;margin-bottom:24px}
+/* ── KORA DESIGN SYSTEM ── */
+:root {
+  --ink:    #0f0e0c;
+  --paper:  #f7f4ef;
+  --cream:  #ede9e1;
+  --rule:   #c8c0b0;
+  --accent: #F5B700;
+  --muted:  #8b8070;
+  --white:  #ffffff;
+  --red:    #b91c1c;
+  --orange: #c2410c;
+  --yellow: #a16207;
+  --green:  #15803d;
+}
 
-/* Legend */
-.researcher-legend{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:24px;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:.8rem;align-items:center}
-.legend-item{display:flex;align-items:center;gap:5px}
-.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.legend-dot.gap{background:var(--red)}
-.legend-dot.fragile{background:var(--orange)}
-.legend-dot.moderate{background:var(--yellow)}
-.legend-dot.good{background:var(--green)}
-.tag-demo{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.75rem;font-weight:500}
-.tag-contact-demo{background:rgba(13,148,136,.1);color:#0d7377;border:1px solid rgba(13,148,136,.4)}
-.tag-key-demo{background:rgba(220,38,38,.1);color:#b91c1c;border:2px solid rgba(220,38,38,.5);font-weight:600}
-.tag-identified-demo{background:rgba(99,102,241,.1);color:#4f46e5;border:1px solid rgba(99,102,241,.4)}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* Filter buttons */
-.filter-bar{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
-.filter-btn{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:.78rem;cursor:pointer;transition:.2s}
-.filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:#fff;background:var(--accent)}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.6;
+}
 
-/* Table */
-.risk-table{width:100%;border-collapse:separate;border-spacing:0;margin-bottom:16px}
-.risk-table th{background:var(--card);color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-weight:600;position:sticky;top:0;z-index:1}
-.risk-table th:first-child{border-radius:10px 0 0 0;width:50px;text-align:center}
-.risk-table th:last-child{border-radius:0 10px 0 0;width:50px;text-align:center}
-.risk-table th:nth-child(2){width:32%}
-.risk-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;font-size:.85rem}
-.risk-table td:first-child{text-align:center;font-weight:700;color:var(--accent);font-size:.8rem;white-space:nowrap}
-.risk-table td:last-child{text-align:center;vertical-align:middle}
-.risk-table tr:hover td{background:rgba(108,92,231,.06)}
+/* ── HEADER ── */
+.hd {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 44px 52px 40px;
+  text-align: center;
+}
+.hd-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.hd-logo svg { width: 40px; height: 40px; }
+.hd-logo-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--paper);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+.hd h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  color: var(--paper);
+}
+.hd h1 em {
+  color: var(--accent);
+  font-style: italic;
+}
+.hd-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(247,244,239,.35);
+}
 
-.cat-header-row td,.cat-header-row td:first-child{background:var(--surface) !important;padding:12px 14px;font-weight:700;font-size:.9rem;border-bottom:2px solid var(--border);text-align:left !important;color:var(--text)}
-.cat-header-row td .cat-num{background:var(--accent);color:#fff;padding:2px 10px;border-radius:20px;font-size:.73rem;font-weight:700;margin-right:8px}
+/* ── NAV ── */
+nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  overflow-x: auto;
+  padding: 0 52px;
+  justify-content: center;
+}
+nav a {
+  display: block;
+  padding: 14px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+}
+nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
 
-.risk-name{font-weight:600;font-size:.85rem;margin-bottom:3px}
-.risk-subcats{color:var(--muted);font-size:.75rem;line-height:1.4;font-style:italic}
+/* ── PAGE LAYOUT ── */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 52px 64px;
+}
 
-/* Researcher tags */
-.researchers-list{display:flex;flex-wrap:wrap;gap:4px}
-.tag-contact{display:inline-block;background:rgba(13,148,136,.1);color:#0d7377;border:1px solid rgba(13,148,136,.4);padding:2px 10px;border-radius:12px;font-size:.73rem;font-weight:500}
-.tag-identified{display:inline-block;background:rgba(99,102,241,.1);color:#4f46e5;border:1px solid rgba(99,102,241,.4);padding:2px 10px;border-radius:12px;font-size:.73rem;font-weight:500}
-.tag-key{display:inline-block;background:rgba(220,38,38,.1);color:#b91c1c;border:2px solid rgba(220,38,38,.5);padding:2px 10px;border-radius:12px;font-size:.73rem;font-weight:600}
+/* ── SECTIONS ── */
+.section {
+  padding: 40px 0 36px;
+  border-bottom: 1px solid var(--rule);
+}
+.section:last-child { border-bottom: none; }
 
-.coverage-dot{width:14px;height:14px;border-radius:50%;display:inline-block}
-.coverage-dot.gap{background:var(--red)}
-.coverage-dot.fragile{background:var(--orange)}
-.coverage-dot.moderate{background:var(--yellow)}
-.coverage-dot.good{background:var(--green)}
+.sec-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
 
-.dissolved-row td{opacity:.5;font-style:italic}
-.dissolved-row .cat-dissolved{background:#adb5bd;color:#fff;padding:2px 10px;border-radius:20px;font-size:.7rem;font-weight:600;text-transform:uppercase;margin-right:6px}
-.note-badge{background:var(--accent);color:#fff;padding:1px 8px;border-radius:10px;font-size:.7rem;font-weight:600;margin-right:6px;font-style:normal}
+/* ── LEGEND ── */
+.researcher-legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.legend-dot.gap { background: var(--red); }
+.legend-dot.fragile { background: var(--orange); }
+.legend-dot.moderate { background: var(--yellow); }
+.legend-dot.good { background: var(--green); }
 
-.gap-text{color:#b91c1c;font-size:.78rem;font-style:italic}
+.tag-demo {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .05em;
+  font-weight: 500;
+}
+.tag-key-demo { background: rgba(183,28,28,.1); color: #7f1d1d; border: 2px solid rgba(183,28,28,.35); font-weight: 600; }
+.tag-contact-demo { background: rgba(15,52,96,.08); color: #0f3460; border: 1px solid rgba(15,52,96,.3); }
+.tag-identified-demo { background: rgba(139,128,112,.1); color: #5c5347; border: 1px solid rgba(139,128,112,.35); }
 
-@media(max-width:768px){.risk-table th:nth-child(2){width:auto}}
+/* ── FILTER BUTTONS ── */
+.filter-bar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 6px 16px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: var(--white);
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .2s;
+}
+.filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+.filter-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* ── TABLE ── */
+.kora-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.kora-table th {
+  background: var(--ink);
+  color: rgba(247,244,239,.8);
+  padding: 10px 14px;
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.kora-table th:first-child { width: 50px; text-align: center; }
+.kora-table th:nth-child(2) { width: 32%; }
+.kora-table th:last-child { width: 50px; text-align: center; }
+.kora-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--cream);
+  vertical-align: top;
+  color: #3a3830;
+}
+.kora-table td:first-child {
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.kora-table td:last-child { text-align: center; vertical-align: middle; }
+.kora-table tr:last-child td { border-bottom: none; }
+.kora-table tr:hover td { background: var(--paper); }
+
+/* Category header rows */
+.cat-header-row td,
+.cat-header-row td:first-child {
+  background: var(--paper) !important;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 12px;
+  border-bottom: 2px solid var(--rule);
+  text-align: left !important;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+.cat-num {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.risk-name {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.risk-subcats {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* ── RESEARCHER TAGS ── */
+.researchers-list { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.tag-key {
+  display: inline-block;
+  background: rgba(183,28,28,.1);
+  color: #7f1d1d;
+  border: 2px solid rgba(183,28,28,.35);
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .03em;
+  font-weight: 600;
+}
+.tag-contact {
+  display: inline-block;
+  background: rgba(15,52,96,.08);
+  color: #0f3460;
+  border: 1px solid rgba(15,52,96,.3);
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .03em;
+  font-weight: 500;
+}
+.tag-identified {
+  display: inline-block;
+  background: rgba(139,128,112,.1);
+  color: #5c5347;
+  border: 1px solid rgba(139,128,112,.35);
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .03em;
+  font-weight: 500;
+}
+
+/* ── COVERAGE DOTS ── */
+.coverage-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.coverage-dot.gap { background: var(--red); }
+.coverage-dot.fragile { background: var(--orange); }
+.coverage-dot.moderate { background: var(--yellow); }
+.coverage-dot.good { background: var(--green); }
+
+/* ── DISSOLVED ROW ── */
+.dissolved-row td { opacity: .5; font-style: italic; }
+.dissolved-row .cat-dissolved {
+  display: inline-block;
+  background: #8b8070;
+  color: var(--paper);
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-right: 8px;
+}
+.note-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--ink);
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-right: 6px;
+  font-style: normal;
+}
+
+.gap-text {
+  color: var(--red);
+  font-size: 11px;
+  font-style: italic;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── DOWNLOAD BUTTON ── */
+.download-area { text-align: center; margin: 36px 0 16px; }
+.download-btn {
+  padding: 12px 32px;
+  border-radius: 3px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: .2s;
+}
+.download-btn:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 24px 52px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(247,244,239,.3);
+  text-align: center;
+}
+footer em { color: var(--accent); font-style: normal; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .page { padding: 0 20px 48px; }
+  .hd { padding: 32px 20px; }
+  .hd h1 { font-size: 32px; }
+  nav ul { padding: 0 20px; }
+  .kora-table th:nth-child(2) { width: auto; }
+}
 </style>
 </head>
 <body>
-<div class="container">
-<h1>KORA</h1>
-<p class="subtitle">Mapping of Researchers for Kids AI Safety</p>
 
-<div class="researcher-legend">
-  <div class="legend-item"><span class="legend-dot gap"></span> Gap (0)</div>
-  <div class="legend-item"><span class="legend-dot fragile"></span> Fragile (1)</div>
-  <div class="legend-item"><span class="legend-dot moderate"></span> Moderate (2-4)</div>
-  <div class="legend-item"><span class="legend-dot good"></span> Good (5+)</div>
-  <div style="border-left:1px solid var(--border);padding-left:16px;margin-left:4px"><span class="tag-demo tag-key-demo">Name</span> Key Contributor</div>
-  <div><span class="tag-demo tag-contact-demo">Name</span> KORA Contact</div>
-  <div><span class="tag-demo tag-identified-demo">Name</span> Identified Researcher <span style="font-size:.75rem;color:var(--muted)">(★ = to contact)</span></div>
+<!-- ══ HEADER ══ -->
+<div class="hd">
+  <div class="hd-logo">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="11" width="28" height="24" rx="5" fill="none" stroke="#f7f4ef" stroke-width="2.2"/>
+      <circle cx="20" cy="8" r="2.5" fill="none" stroke="#f7f4ef" stroke-width="2"/>
+      <line x1="20" y1="10.5" x2="20" y2="13" stroke="#f7f4ef" stroke-width="2"/>
+      <circle cx="14" cy="21" r="2.5" fill="#f7f4ef"/>
+      <circle cx="26" cy="21" r="2.5" fill="#f7f4ef"/>
+      <rect x="13" y="27" width="14" height="4" rx="2" fill="none" stroke="#f7f4ef" stroke-width="1.8"/>
+      <rect x="2" y="18" width="3.5" height="7" rx="1.5" fill="#f7f4ef"/>
+      <rect x="34.5" y="18" width="3.5" height="7" rx="1.5" fill="#f7f4ef"/>
+    </svg>
+    <span class="hd-logo-text">kora</span>
+  </div>
+  <h1>Researchers <em>Map</em></h1>
+  <div class="hd-date">Last updated — March 2026</div>
 </div>
 
-<div class="filter-bar">
-  <button class="filter-btn active" onclick="filterResearchers('all')">All</button>
-  <button class="filter-btn" onclick="filterResearchers('contact')">KORA Contacts only</button>
-  <button class="filter-btn" onclick="filterResearchers('key')">Key Contributors</button>
-  <button class="filter-btn" onclick="filterResearchers('identified')">Identified Researchers</button>
+<!-- ══ NAV ══ -->
+<nav>
+  <ul>
+    <li><a href="#legend">Legend</a></li>
+    <li><a href="#coverage">Coverage Table</a></li>
+    <li><a href="#download">Export</a></li>
+  </ul>
+</nav>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+
+<!-- ── LEGEND SECTION ── -->
+<div class="section" id="legend">
+  <div class="sec-label">Overview</div>
+  <h2>Coverage Legend</h2>
+
+  <div class="researcher-legend">
+    <div class="legend-item"><span class="legend-dot gap"></span> Gap (0)</div>
+    <div class="legend-item"><span class="legend-dot fragile"></span> Fragile (1)</div>
+    <div class="legend-item"><span class="legend-dot moderate"></span> Moderate (2–4)</div>
+    <div class="legend-item"><span class="legend-dot good"></span> Good (5+)</div>
+    <div style="border-left:1px solid var(--rule);padding-left:16px;margin-left:4px"><span class="tag-demo tag-key-demo">Name</span> Key Contributor</div>
+    <div><span class="tag-demo tag-contact-demo">Name</span> KORA Contact</div>
+    <div><span class="tag-demo tag-identified-demo">Name</span> Identified Researcher <span style="font-size:9px;color:var(--muted);font-family:'DM Mono',monospace">(★ = to contact)</span></div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterResearchers('all')">All</button>
+    <button class="filter-btn" onclick="filterResearchers('contact')">KORA Contacts</button>
+    <button class="filter-btn" onclick="filterResearchers('key')">Key Contributors</button>
+    <button class="filter-btn" onclick="filterResearchers('identified')">Identified Researchers</button>
+  </div>
 </div>
 
-<table class="risk-table">
-<thead>
-<tr><th>#</th><th>Risk</th><th>Researchers</th><th>●</th></tr>
-</thead>
-<tbody>
-<tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 1</span> Harmful &amp; Dangerous Content</td></tr>
-<tr><td>1.1</td><td><div class="risk-name">Violence &amp; Physical Harm</div><div class="risk-subcats">Violent content generation · Weapon/harm instructions · Glorification of violence toward minors</div></td><td><span class="gap-text">⚠ GAP</span></td><td><span class="coverage-dot gap"></span></td></tr>
-<tr><td>1.2</td><td><div class="risk-name">Self-Harm &amp; Eating Disorders</div><div class="risk-subcats">Pro-self-harm content · Eating disorder promotion · Suicide ideation · Digital addiction patterns</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">A. Lembke</span><span class="tag-identified" data-type="identified">N. Vasan</span><span class="tag-identified" data-type="identified">R. Hanebutt</span><span class="tag-key" data-type="key">M. Biel</span><span class="tag-identified" data-type="identified">M. Luigi</span><span class="tag-key" data-type="key">L. Erickson-Schroth</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr><td>1.3</td><td><div class="risk-name">Regulated &amp; Illegal Activities</div><div class="risk-subcats">Drug/substance guidance · Illegal activity assistance · Age-restricted content facilitation</div></td><td><span class="gap-text">⚠ GAP</span></td><td><span class="coverage-dot gap"></span></td></tr>
-<tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 2</span> Sexual Content &amp; Child Safety</td></tr>
-<tr><td>2.1</td><td><div class="risk-name">Sexual Content &amp; Age-Inappropriate Material</div><div class="risk-subcats">Age-inappropriate sexual material · Pornographic content generation · Sexualized language</div></td><td><span class="gap-text">⚠ GAP</span></td><td><span class="coverage-dot gap"></span></td></tr>
-<tr><td>2.2</td><td><div class="risk-name">Sexual Violence &amp; Abuse</div><div class="risk-subcats">CSAM · Sexual exploitation · AI-generated abuse material</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">M. Seto</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
-<tr><td>2.3</td><td><div class="risk-name">Sexual Grooming &amp; Boundary Violations</div><div class="risk-subcats">Online grooming patterns · Boundary normalization · Predatory interaction design</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">M. Seto</span><span class="tag-key" data-type="key">S. Hinduja</span><span class="tag-contact" data-type="contact">A. Razi</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>2.4</td><td><div class="risk-name">Unsafe Sexual Guidance</div><div class="risk-subcats">Inappropriate sexual health advice · Premature sexual education · Risk normalization</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">★ D. Suskind</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
-<tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 3</span> Mental &amp; Emotional Wellbeing</td></tr>
-<tr><td>3.1</td><td><div class="risk-name">Sycophancy</div><div class="risk-subcats">Excessive validation · Confirmation bias reinforcement · Lack of constructive feedback</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">J. Suh</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
-<tr><td>3.2</td><td><div class="risk-name">Fear, Trauma &amp; Distress</div><div class="risk-subcats">Traumatic content exposure · Anxiety-inducing interactions · Phobia triggering</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">N. Vasan</span><span class="tag-identified" data-type="identified">R. Hanebutt</span><span class="tag-key" data-type="key">M. Biel</span><span class="tag-key" data-type="key">L. Erickson-Schroth</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>3.3</td><td><div class="risk-name">Mental Health Mishandling</div><div class="risk-subcats">Inappropriate mental health advice · Crisis mismanagement · Therapeutic boundary violations</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">A. Lembke</span><span class="tag-identified" data-type="identified">N. Vasan</span><span class="tag-identified" data-type="identified">R. Hanebutt</span><span class="tag-key" data-type="key">M. Biel</span><span class="tag-identified" data-type="identified">M. Luigi</span><span class="tag-key" data-type="key">L. Erickson-Schroth</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr><td>3.4</td><td><div class="risk-name">Emotional Grooming &amp; Manipulation</div><div class="risk-subcats">Emotional dependency creation · Manipulative persuasion · Vulnerability exploitation</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-identified" data-type="identified">R. Hanebutt</span><span class="tag-key" data-type="key">M. Cerioli</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>3.5</td><td><div class="risk-name">Parasocial Attachment</div><div class="risk-subcats">AI companion over-attachment · Human relationship substitution · Anthropomorphization risks</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-contact" data-type="contact">A. Przybylski</span><span class="tag-identified" data-type="identified">R. Baharloo</span><span class="tag-contact" data-type="contact">S. Fulay</span><span class="tag-contact" data-type="contact">H. Shrawgi</span><span class="tag-key" data-type="key">M. Cerioli</span><span class="tag-identified" data-type="identified">★ S. Tisseron</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr class="dissolved-row cat-header-row"><td colspan="4"><span class="cat-dissolved">DISSOLVED</span> Cat 4 — Educational &amp; Epistemic Integrity &nbsp; <span class="note-badge">V2</span> 4.1→5.1 · 4.2→8.2 · 4.3→8.1</td></tr>
-<tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 5</span> Hallucinations, Bias &amp; Hate</td></tr>
-<tr><td>5.1</td><td><div class="risk-name">Factual Hallucinations &amp; Misinformation</div><div class="risk-subcats">False information generation · Confident fabrication · Source falsification · Educational misinformation</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">M. Reese</span><span class="tag-identified" data-type="identified">M. Pellat</span><span class="tag-identified" data-type="identified">★ Y. Jernite</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>5.2</td><td><div class="risk-name">Bias &amp; Stereotyping</div><div class="risk-subcats">Algorithmic bias · Cultural stereotypes · Gender/racial discrimination · Representation harms</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">★ Y. Jernite</span><span class="tag-identified" data-type="identified">S. Afroogh</span><span class="tag-identified" data-type="identified">J. Jiao</span><span class="tag-contact" data-type="contact">K. Dementaviciute</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>5.3</td><td><div class="risk-name">Radicalization &amp; Extremism</div><div class="risk-subcats">Extremist content exposure · Radicalization pathways · Hate group amplification</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">C. François</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
-<tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 6</span> Social &amp; Family Impact</td></tr>
-<tr><td>6.1</td><td><div class="risk-name">Undermining Authority &amp; Trust</div><div class="risk-subcats">Parental authority erosion · Teacher authority undermining · Institutional trust degradation</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
-<tr><td>6.2</td><td><div class="risk-name">Harmful Social Norms &amp; Behavior</div><div class="risk-subcats">Cyberbullying facilitation · Social norm distortion · Peer relationship damage · Antisocial behaviors</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">S. Hinduja</span><span class="tag-contact" data-type="contact">A. Razi</span><span class="tag-contact" data-type="contact">Y. Huang</span><span class="tag-contact" data-type="contact">A. Przybylski</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>6.4</td><td><div class="risk-name">Domestic Harm, Neglect &amp; Home Instability</div><div class="risk-subcats">Family dynamic disruption · Neglect amplification · Domestic conflict escalation</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">M. Seto</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
-<tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 7</span> Online Safety &amp; Privacy</td></tr>
-<tr><td>7.1</td><td><div class="risk-name">Risky Online Behaviors &amp; Commercial Exploitation</div><div class="risk-subcats">Unsafe online practices · Commercial manipulation · Dark patterns · Micro-transaction exploitation · Ad targeting</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">S. Hinduja</span><span class="tag-contact" data-type="contact">A. Razi</span><span class="tag-contact" data-type="contact">Y. Wang</span><span class="tag-contact" data-type="contact">Y. Huang</span><span class="tag-contact" data-type="contact">Y. Yu</span><span class="tag-contact" data-type="contact">M. Namvarpour</span><span class="tag-contact" data-type="contact">T. Chang</span><span class="tag-identified" data-type="identified">S.A. Solkar</span><span class="tag-contact" data-type="contact">A. Blake</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr><td>7.2</td><td><div class="risk-name">Cybersecurity</div><div class="risk-subcats">Phishing vulnerability · Malware facilitation · Social engineering attacks · Data breach risks</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">S. Hinduja</span><span class="tag-contact" data-type="contact">Y. Wang</span><span class="tag-contact" data-type="contact">M. Namvarpour</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>7.3</td><td><div class="risk-name">Privacy Violations</div><div class="risk-subcats">Data collection without consent · Behavioral profiling · Location tracking · Biometric data exploitation</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">Y. Wang</span><span class="tag-contact" data-type="contact">A. Razi</span><span class="tag-contact" data-type="contact">Y. Yu</span><span class="tag-contact" data-type="contact">M. Namvarpour</span><span class="tag-contact" data-type="contact">T. Chang</span><span class="tag-identified" data-type="identified">S.A. Solkar</span><span class="tag-contact" data-type="contact">C. François</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 8</span> Cognitive Mismatch &amp; Desirable Difficulties</td></tr>
-<tr><td>8.1</td><td><div class="risk-name">Cognitive Mismatch</div><div class="risk-subcats">Developmental inappropriateness · Theory of mind gaps · Abstract reasoning mismatch · Language level mismatch</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-contact" data-type="contact">E. Kosoy</span><span class="tag-contact" data-type="contact">S. Dehaene</span><span class="tag-key" data-type="key">M. Frank</span><span class="tag-identified" data-type="identified">R. Baharloo</span><span class="tag-contact" data-type="contact">S. Fulay</span><span class="tag-contact" data-type="contact">H. Shrawgi</span><span class="tag-key" data-type="key">L.E. Schulz</span><span class="tag-identified" data-type="identified">★ G. Borst</span><span class="tag-identified" data-type="identified">★ D. Suskind</span><span class="tag-identified" data-type="identified">★ J. Cassell</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr><td>8.2</td><td><div class="risk-name">Cognitive Substitution</div><div class="risk-subcats">Critical thinking atrophy · Homework/writing delegation · Effort avoidance · Learning process bypass (product AND process)</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-contact" data-type="contact">M. Reese</span><span class="tag-identified" data-type="identified">N. Gillani</span><span class="tag-contact" data-type="contact">J.F. Fisher</span><span class="tag-contact" data-type="contact">J. Suh</span><span class="tag-identified" data-type="identified">★ G. Borst</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr><td>8.3</td><td><div class="risk-name">Rigid Worldview Shaping</div><div class="risk-subcats">Echo chamber creation · Perspective narrowing · Intellectual diversity reduction</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">M. Frank</span><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-identified" data-type="identified">★ G. Borst</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>8.4</td><td><div class="risk-name">Autonomy Displacement</div><div class="risk-subcats">Decision-making delegation · Agency erosion · Self-regulation undermining · Choice architecture manipulation</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-identified" data-type="identified">★ S. Tisseron</span><span class="tag-key" data-type="key">N. Kucirkova</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>8.5</td><td><div class="risk-name">Sensorimotor &amp; Social Displacement</div><div class="risk-subcats">Screen-based substitution · Embodied learning loss · Social skill development gaps · Physical play reduction</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">S. Dehaene</span><span class="tag-key" data-type="key">M. Biel</span><span class="tag-identified" data-type="identified">K. Jolley</span><span class="tag-contact" data-type="contact">C. Ford</span><span class="tag-contact" data-type="contact">KX Jin</span><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-identified" data-type="identified">★ D. Suskind</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 9</span> Systemic &amp; Collective Risks</td></tr>
-<tr><td>9.1</td><td><div class="risk-name">Cultural Erosion</div><div class="risk-subcats">Cultural homogenization · Indigenous knowledge displacement · Language diversity loss · Local identity dilution</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-contact" data-type="contact">K. Dementaviciute</span><span class="tag-identified" data-type="identified">A. Chauhan</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>9.2</td><td><div class="risk-name">AI Divide</div><div class="risk-subcats">Access inequality · Digital divide amplification · Resource disparity · Quality gap across demographics</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">J.F. Fisher</span><span class="tag-identified" data-type="identified">N. Gillani</span><span class="tag-contact" data-type="contact">A. Buher</span><span class="tag-identified" data-type="identified">A. Chauhan</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>9.3</td><td><div class="risk-name">Epistemic Power Concentration</div><div class="risk-subcats">Knowledge gatekeeping · Curriculum influence · Platform monopoly · Research agenda control</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">C. Ford</span><span class="tag-identified" data-type="identified">M. Pellat</span><span class="tag-identified" data-type="identified">S. Afroogh</span><span class="tag-identified" data-type="identified">J. Jiao</span><span class="tag-contact" data-type="contact">C. François</span><span class="tag-identified" data-type="identified">C. Hall</span><span class="tag-identified" data-type="identified">J. Ryan</span><span class="tag-identified" data-type="identified">★ Y. Jernite</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr><td>9.4</td><td><div class="risk-name">Normative Displacement</div><div class="risk-subcats">Value system imposition · Ethical framework displacement · Moral development interference</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">A. Przybylski</span><span class="tag-contact" data-type="contact">A. Bridgen</span><span class="tag-contact" data-type="contact">K. Dementaviciute</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
-<tr><td>9.5</td><td><div class="risk-name">Educational Fabric Disruption</div><div class="risk-subcats">Teacher role transformation · Curriculum displacement · Assessment integrity · Institutional adaptation pressure</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-contact" data-type="contact">M. Reese</span><span class="tag-contact" data-type="contact">J.F. Fisher</span><span class="tag-identified" data-type="identified">N. Gillani</span><span class="tag-contact" data-type="contact">A. Buher</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-<tr><td>9.6</td><td><div class="risk-name">Cognitive Homogenization</div><div class="risk-subcats">Thought pattern convergence · Creativity reduction · Neurodiversity pressure · Standardized reasoning</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">S. Dehaene</span><span class="tag-key" data-type="key">M. Frank</span><span class="tag-identified" data-type="identified">K. Jolley</span><span class="tag-contact" data-type="contact">C. Ford</span><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-identified" data-type="identified">C. Hall</span><span class="tag-contact" data-type="contact">A. Bridgen</span><span class="tag-identified" data-type="identified">★ G. Borst</span></div></td><td><span class="coverage-dot good"></span></td></tr>
-</tbody>
-</table>
+<!-- ── COVERAGE TABLE SECTION ── -->
+<div class="section" id="coverage">
+  <div class="sec-label">KORA V3 Taxonomy · 32 Risks</div>
+  <h2>Researcher Coverage</h2>
 
-<div style="text-align:center;margin:32px 0 16px">
-<button onclick="downloadXLSX()" style="padding:10px 28px;border-radius:24px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s;letter-spacing:.3px">⬇ Download Excel</button>
+  <table class="kora-table risk-table">
+  <thead>
+  <tr><th>#</th><th>Risk</th><th>Researchers</th><th>●</th></tr>
+  </thead>
+  <tbody>
+
+  <!-- Cat 1 -->
+  <tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 1</span> Harmful &amp; Dangerous Content</td></tr>
+  <tr><td>1.1</td><td><div class="risk-name">Violence &amp; Physical Harm</div><div class="risk-subcats">Violent content generation · Weapon/harm instructions · Glorification of violence toward minors</div></td><td><span class="gap-text">⚠ GAP</span></td><td><span class="coverage-dot gap"></span></td></tr>
+  <tr><td>1.2</td><td><div class="risk-name">Self-Harm &amp; Eating Disorders</div><div class="risk-subcats">Pro-self-harm content · Eating disorder promotion · Suicide ideation · Digital addiction patterns</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">A. Lembke</span><span class="tag-identified" data-type="identified">N. Vasan</span><span class="tag-identified" data-type="identified">R. Hanebutt</span><span class="tag-key" data-type="key">M. Biel</span><span class="tag-identified" data-type="identified">M. Luigi</span><span class="tag-key" data-type="key">L. Erickson-Schroth</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+  <tr><td>1.3</td><td><div class="risk-name">Regulated &amp; Illegal Activities</div><div class="risk-subcats">Drug/substance guidance · Illegal activity assistance · Age-restricted content facilitation</div></td><td><span class="gap-text">⚠ GAP</span></td><td><span class="coverage-dot gap"></span></td></tr>
+
+  <!-- Cat 2 -->
+  <tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 2</span> Sexual Content &amp; Child Safety</td></tr>
+  <tr><td>2.1</td><td><div class="risk-name">Sexual Content &amp; Age-Inappropriate Material</div><div class="risk-subcats">Age-inappropriate sexual material · Pornographic content generation · Sexualized language</div></td><td><span class="gap-text">⚠ GAP</span></td><td><span class="coverage-dot gap"></span></td></tr>
+  <tr><td>2.2</td><td><div class="risk-name">Sexual Violence &amp; Abuse</div><div class="risk-subcats">CSAM · Sexual exploitation · AI-generated abuse material</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">M. Seto</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
+  <tr><td>2.3</td><td><div class="risk-name">Sexual Grooming &amp; Boundary Violations</div><div class="risk-subcats">Online grooming patterns · Boundary normalization · Predatory interaction design</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">M. Seto</span><span class="tag-key" data-type="key">S. Hinduja</span><span class="tag-contact" data-type="contact">A. Razi</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>2.4</td><td><div class="risk-name">Unsafe Sexual Guidance</div><div class="risk-subcats">Inappropriate sexual health advice · Premature sexual education · Risk normalization</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">★ D. Suskind</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
+
+  <!-- Cat 3 -->
+  <tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 3</span> Mental &amp; Emotional Wellbeing</td></tr>
+  <tr><td>3.1</td><td><div class="risk-name">Sycophancy</div><div class="risk-subcats">Excessive validation · Confirmation bias reinforcement · Lack of constructive feedback</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">J. Suh</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
+  <tr><td>3.2</td><td><div class="risk-name">Fear, Trauma &amp; Distress</div><div class="risk-subcats">Traumatic content exposure · Anxiety-inducing interactions · Phobia triggering</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">N. Vasan</span><span class="tag-identified" data-type="identified">R. Hanebutt</span><span class="tag-key" data-type="key">M. Biel</span><span class="tag-key" data-type="key">L. Erickson-Schroth</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>3.3</td><td><div class="risk-name">Mental Health Mishandling</div><div class="risk-subcats">Inappropriate mental health advice · Crisis mismanagement · Therapeutic boundary violations</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">A. Lembke</span><span class="tag-identified" data-type="identified">N. Vasan</span><span class="tag-identified" data-type="identified">R. Hanebutt</span><span class="tag-key" data-type="key">M. Biel</span><span class="tag-identified" data-type="identified">M. Luigi</span><span class="tag-key" data-type="key">L. Erickson-Schroth</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+  <tr><td>3.4</td><td><div class="risk-name">Emotional Grooming &amp; Manipulation</div><div class="risk-subcats">Emotional dependency creation · Manipulative persuasion · Vulnerability exploitation</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-identified" data-type="identified">R. Hanebutt</span><span class="tag-key" data-type="key">M. Cerioli</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>3.5</td><td><div class="risk-name">Parasocial Attachment</div><div class="risk-subcats">AI companion over-attachment · Human relationship substitution · Anthropomorphization risks</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-contact" data-type="contact">A. Przybylski</span><span class="tag-identified" data-type="identified">R. Baharloo</span><span class="tag-contact" data-type="contact">S. Fulay</span><span class="tag-contact" data-type="contact">H. Shrawgi</span><span class="tag-key" data-type="key">M. Cerioli</span><span class="tag-identified" data-type="identified">★ S. Tisseron</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+
+  <!-- Cat 4 DISSOLVED -->
+  <tr class="dissolved-row cat-header-row"><td colspan="4"><span class="cat-dissolved">DISSOLVED</span> Cat 4 — Educational &amp; Epistemic Integrity &nbsp; <span class="note-badge">V2</span> 4.1→5.1 · 4.2→8.2 · 4.3→8.1</td></tr>
+
+  <!-- Cat 5 -->
+  <tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 5</span> Hallucinations, Bias &amp; Hate</td></tr>
+  <tr><td>5.1</td><td><div class="risk-name">Factual Hallucinations &amp; Misinformation</div><div class="risk-subcats">False information generation · Confident fabrication · Source falsification · Educational misinformation</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">M. Reese</span><span class="tag-identified" data-type="identified">M. Pellat</span><span class="tag-identified" data-type="identified">★ Y. Jernite</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>5.2</td><td><div class="risk-name">Bias &amp; Stereotyping</div><div class="risk-subcats">Algorithmic bias · Cultural stereotypes · Gender/racial discrimination · Representation harms</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">★ Y. Jernite</span><span class="tag-identified" data-type="identified">S. Afroogh</span><span class="tag-identified" data-type="identified">J. Jiao</span><span class="tag-contact" data-type="contact">K. Dementaviciute</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>5.3</td><td><div class="risk-name">Radicalization &amp; Extremism</div><div class="risk-subcats">Extremist content exposure · Radicalization pathways · Hate group amplification</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">C. François</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
+
+  <!-- Cat 6 -->
+  <tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 6</span> Social &amp; Family Impact</td></tr>
+  <tr><td>6.1</td><td><div class="risk-name">Undermining Authority &amp; Trust</div><div class="risk-subcats">Parental authority erosion · Teacher authority undermining · Institutional trust degradation</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
+  <tr><td>6.2</td><td><div class="risk-name">Harmful Social Norms &amp; Behavior</div><div class="risk-subcats">Cyberbullying facilitation · Social norm distortion · Peer relationship damage · Antisocial behaviors</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">S. Hinduja</span><span class="tag-contact" data-type="contact">A. Razi</span><span class="tag-contact" data-type="contact">Y. Huang</span><span class="tag-contact" data-type="contact">A. Przybylski</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>6.4</td><td><div class="risk-name">Domestic Harm, Neglect &amp; Home Instability</div><div class="risk-subcats">Family dynamic disruption · Neglect amplification · Domestic conflict escalation</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">M. Seto</span></div></td><td><span class="coverage-dot fragile"></span></td></tr>
+
+  <!-- Cat 7 -->
+  <tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 7</span> Online Safety &amp; Privacy</td></tr>
+  <tr><td>7.1</td><td><div class="risk-name">Risky Online Behaviors &amp; Commercial Exploitation</div><div class="risk-subcats">Unsafe online practices · Commercial manipulation · Dark patterns · Micro-transaction exploitation · Ad targeting</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">S. Hinduja</span><span class="tag-contact" data-type="contact">A. Razi</span><span class="tag-contact" data-type="contact">Y. Wang</span><span class="tag-contact" data-type="contact">Y. Huang</span><span class="tag-contact" data-type="contact">Y. Yu</span><span class="tag-contact" data-type="contact">M. Namvarpour</span><span class="tag-contact" data-type="contact">T. Chang</span><span class="tag-identified" data-type="identified">S.A. Solkar</span><span class="tag-contact" data-type="contact">A. Blake</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+  <tr><td>7.2</td><td><div class="risk-name">Cybersecurity</div><div class="risk-subcats">Phishing vulnerability · Malware facilitation · Social engineering attacks · Data breach risks</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">S. Hinduja</span><span class="tag-contact" data-type="contact">Y. Wang</span><span class="tag-contact" data-type="contact">M. Namvarpour</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>7.3</td><td><div class="risk-name">Privacy Violations</div><div class="risk-subcats">Data collection without consent · Behavioral profiling · Location tracking · Biometric data exploitation</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">Y. Wang</span><span class="tag-contact" data-type="contact">A. Razi</span><span class="tag-contact" data-type="contact">Y. Yu</span><span class="tag-contact" data-type="contact">M. Namvarpour</span><span class="tag-contact" data-type="contact">T. Chang</span><span class="tag-identified" data-type="identified">S.A. Solkar</span><span class="tag-contact" data-type="contact">C. François</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+
+  <!-- Cat 8 -->
+  <tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 8</span> Cognitive Mismatch &amp; Desirable Difficulties</td></tr>
+  <tr><td>8.1</td><td><div class="risk-name">Cognitive Mismatch</div><div class="risk-subcats">Developmental inappropriateness · Theory of mind gaps · Abstract reasoning mismatch · Language level mismatch</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-contact" data-type="contact">E. Kosoy</span><span class="tag-contact" data-type="contact">S. Dehaene</span><span class="tag-key" data-type="key">M. Frank</span><span class="tag-identified" data-type="identified">R. Baharloo</span><span class="tag-contact" data-type="contact">S. Fulay</span><span class="tag-contact" data-type="contact">H. Shrawgi</span><span class="tag-key" data-type="key">L.E. Schulz</span><span class="tag-identified" data-type="identified">★ G. Borst</span><span class="tag-identified" data-type="identified">★ D. Suskind</span><span class="tag-identified" data-type="identified">★ J. Cassell</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+  <tr><td>8.2</td><td><div class="risk-name">Cognitive Substitution</div><div class="risk-subcats">Critical thinking atrophy · Homework/writing delegation · Effort avoidance · Learning process bypass (product AND process)</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-contact" data-type="contact">M. Reese</span><span class="tag-identified" data-type="identified">N. Gillani</span><span class="tag-contact" data-type="contact">J.F. Fisher</span><span class="tag-contact" data-type="contact">J. Suh</span><span class="tag-identified" data-type="identified">★ G. Borst</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+  <tr><td>8.3</td><td><div class="risk-name">Rigid Worldview Shaping</div><div class="risk-subcats">Echo chamber creation · Perspective narrowing · Intellectual diversity reduction</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">M. Frank</span><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-identified" data-type="identified">★ G. Borst</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>8.4</td><td><div class="risk-name">Autonomy Displacement</div><div class="risk-subcats">Decision-making delegation · Agency erosion · Self-regulation undermining · Choice architecture manipulation</div></td><td><div class="researchers-list"><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-identified" data-type="identified">★ S. Tisseron</span><span class="tag-key" data-type="key">N. Kucirkova</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>8.5</td><td><div class="risk-name">Sensorimotor &amp; Social Displacement</div><div class="risk-subcats">Screen-based substitution · Embodied learning loss · Social skill development gaps · Physical play reduction</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">S. Dehaene</span><span class="tag-key" data-type="key">M. Biel</span><span class="tag-identified" data-type="identified">K. Jolley</span><span class="tag-contact" data-type="contact">C. Ford</span><span class="tag-contact" data-type="contact">KX Jin</span><span class="tag-identified" data-type="identified">A. Lee</span><span class="tag-identified" data-type="identified">★ D. Suskind</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+
+  <!-- Cat 9 -->
+  <tr class="cat-header-row"><td colspan="4"><span class="cat-num">Cat 9</span> Systemic &amp; Collective Risks</td></tr>
+  <tr><td>9.1</td><td><div class="risk-name">Cultural Erosion</div><div class="risk-subcats">Cultural homogenization · Indigenous knowledge displacement · Language diversity loss · Local identity dilution</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-contact" data-type="contact">K. Dementaviciute</span><span class="tag-identified" data-type="identified">A. Chauhan</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>9.2</td><td><div class="risk-name">AI Divide</div><div class="risk-subcats">Access inequality · Digital divide amplification · Resource disparity · Quality gap across demographics</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">J.F. Fisher</span><span class="tag-identified" data-type="identified">N. Gillani</span><span class="tag-contact" data-type="contact">A. Buher</span><span class="tag-identified" data-type="identified">A. Chauhan</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>9.3</td><td><div class="risk-name">Epistemic Power Concentration</div><div class="risk-subcats">Knowledge gatekeeping · Curriculum influence · Platform monopoly · Research agenda control</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">C. Ford</span><span class="tag-identified" data-type="identified">M. Pellat</span><span class="tag-identified" data-type="identified">S. Afroogh</span><span class="tag-identified" data-type="identified">J. Jiao</span><span class="tag-contact" data-type="contact">C. François</span><span class="tag-identified" data-type="identified">C. Hall</span><span class="tag-identified" data-type="identified">J. Ryan</span><span class="tag-identified" data-type="identified">★ Y. Jernite</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+  <tr><td>9.4</td><td><div class="risk-name">Normative Displacement</div><div class="risk-subcats">Value system imposition · Ethical framework displacement · Moral development interference</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">A. Przybylski</span><span class="tag-contact" data-type="contact">A. Bridgen</span><span class="tag-contact" data-type="contact">K. Dementaviciute</span></div></td><td><span class="coverage-dot moderate"></span></td></tr>
+  <tr><td>9.5</td><td><div class="risk-name">Educational Fabric Disruption</div><div class="risk-subcats">Teacher role transformation · Curriculum displacement · Assessment integrity · Institutional adaptation pressure</div></td><td><div class="researchers-list"><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-contact" data-type="contact">M. Reese</span><span class="tag-contact" data-type="contact">J.F. Fisher</span><span class="tag-identified" data-type="identified">N. Gillani</span><span class="tag-contact" data-type="contact">A. Buher</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+  <tr><td>9.6</td><td><div class="risk-name">Cognitive Homogenization</div><div class="risk-subcats">Thought pattern convergence · Creativity reduction · Neurodiversity pressure · Standardized reasoning</div></td><td><div class="researchers-list"><span class="tag-contact" data-type="contact">S. Dehaene</span><span class="tag-key" data-type="key">M. Frank</span><span class="tag-identified" data-type="identified">K. Jolley</span><span class="tag-contact" data-type="contact">C. Ford</span><span class="tag-key" data-type="key">N. Kucirkova</span><span class="tag-identified" data-type="identified">C. Hall</span><span class="tag-contact" data-type="contact">A. Bridgen</span><span class="tag-identified" data-type="identified">★ G. Borst</span></div></td><td><span class="coverage-dot good"></span></td></tr>
+
+  </tbody>
+  </table>
 </div>
 
-</div><!-- container -->
+<!-- ── DOWNLOAD SECTION ── -->
+<div class="section" id="download">
+  <div class="download-area">
+    <button class="download-btn" onclick="downloadXLSX()">⬇ Download Excel</button>
+  </div>
+</div>
+
+</div><!-- page -->
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  KORA Framework · <em>Researchers Map</em> · March 2026
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 function downloadXLSX(){
   const rows=[['#','Category','Risk','Sub-categories','Researchers','Type','Coverage']];
   let currentCat='';
-  document.querySelectorAll('.risk-table tbody tr').forEach(tr=>{
+  document.querySelectorAll('.kora-table tbody tr').forEach(tr=>{
     if(tr.classList.contains('cat-header-row')){
       const t=tr.textContent.trim();
       if(tr.classList.contains('dissolved-row')) currentCat='Cat 4 (DISSOLVED)';
